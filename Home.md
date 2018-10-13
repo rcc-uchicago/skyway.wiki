@@ -72,7 +72,7 @@ When submitting jobs, include following two options in the job script:
 * **--partition=rcc-aws**
 * **--account=rcc-aws**
 
-#### Specify the types of virtual machine:
+### Specify the types of virtual machine:
 
 To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option "--constraint=[VM Type]". You can use the command "**cluster**" to checkout the types of VM currently supported by Skyway.
 
@@ -83,6 +83,25 @@ To submit jobs to cloud, you must specify a type of virtual machine (VM) by the 
 
 To know more information about these types, please visit [AWS EC2 Website](https://aws.amazon.com/ec2/instance-types/). Please note that we are using the C5 compute optimized for Skyway at this moment, and the cores for each type is half (physical cores) as the numbers listed as vCPU (with hyper-threaded cores) on the website.
 
+### A sample job script: sample.pbs
+
+```
+#!/bin/sh
+
+#SBATCH --job-name=TEST
+#SBATCH --partition=rcc-aws
+#SBATCH --account=rcc-aws
+#SBATCH --exclusive
+#SBATCH --ntasks=1
+#SBATCH --constraint=t2.micro
+
+cd $SLURM_SUBMIT_DIR
+
+hostname
+lscpu
+lscpu --extended
+free -h
+```
 
 
 
