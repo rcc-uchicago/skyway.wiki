@@ -47,3 +47,15 @@ This is the scratch folder (no backup) to users for runtime data. It is a cloud 
 ## Software Repo
 
 **Skyway** use the same **module** toolset on the Midway cluster to manage software packages. Basic module user manual can be found at [here](https://rcc.uchicago.edu/docs/software/index.html). However, the software repo tree is not the same as Midway. You can use the command "**module avail**" to checkout the list. More software packages will be prepared on Skyway.
+
+* Anaconda2 -- for Python2 programs
+* Anaconda3 -- for Python3 programs
+* Parallel Studio -- for IntelMPI/Intel compiled programs
+
+#### How to prepare executable binaries?
+
+It is not recommended to compile or install software packages directly on **Skyway**. Users should compile and install their own codes on the **Midway2** cluster. Midway2 and Skyway have the same system architect so any codes compiled on Midway2 can be run on Skyway.
+
+Note, the /project and /project2 folders are mount exported to the cloud, which means the cloud compute nodes cannot see the /project or /project2. Users need to copy the executables into the scratch space (/cloud/rcc-aws) for jobs.
+
+## Submit Jobs
