@@ -4,4 +4,4 @@
 
 **Skyway** refers the name of (1) a software package that supports dispatching computing tasks to cloud from the SLURM scheduler, (2) and a computer cluster with multiple partitions from cloud virtual machines managed by SLURM.
 
-Skyway is an integrated solution for RCC users for bursting computing tasks from the on-premise cluster (i.e., Midway) into remote virtual computational resources from different vendors (i.e., Amazon AWS, Microsoft Azure, Google GCP, et al).
+Skyway is an integrated solution for RCC users for bursting computing tasks from the on-premise cluster (i.e., Midway) into remote virtual computational resources from different vendors (i.e., Amazon AWS, Microsoft Azure, Google GCP, et al). The Skyway platform is aimed to assist running computing tasks on cloud **seamlessly**, so that users need zero overhead to learn cloud techniques before using cloud.
