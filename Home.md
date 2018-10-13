@@ -46,4 +46,4 @@ This is the scratch folder (no backup) to users for runtime data. It is a cloud 
 
 ## Software Repo
 
-**Skyway** use the same **module** toolset to manage software packages. Basic module user manual can be found at [here](https://rcc.uchicago.edu/docs/software/index.html)
+**Skyway** use the same **module** toolset on the Midway cluster to manage software packages. Basic module user manual can be found at [here](https://rcc.uchicago.edu/docs/software/index.html). However, the software repo tree is not the same as Midway. You can use the command "**module avail**" to checkout the list. More software packages will be prepared on Skyway.
