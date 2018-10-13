@@ -42,6 +42,8 @@ This is the RCC high-throughput capacity storage systems mounted on Skyway. They
 
 #### 3. /cloud/rcc-aws/[CNetID]
 
-This is the scratch folder (no backup) to users for runtime data. Before submitting jobs, users need to copy all codes, libraries and input data into this place, and submit jobs from here. Users should copy results data from this folder back to the project spaces to keep data safe.
+This is the scratch folder (no backup) to users for runtime data. It is a cloud storage (from AWS) mounted on **Skyway**. Before submitting jobs, users need to copy all codes, libraries and input data into this place, and submit jobs from here. Users should copy results data from this folder back to the project spaces to keep data safe.
 
 ## Software Repo
+
+**Skyway** use the same **module** toolset to manage software packages. Basic module user manual can be found at [here](https://rcc.uchicago.edu/docs/software/index.html)
