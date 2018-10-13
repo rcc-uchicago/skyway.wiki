@@ -66,3 +66,23 @@ Skyway uses **SLURM** to submit jobs the same as on the Midway cluster. Some com
 * **sbatch** - Submit computing jobs
 * **scancel** - Cancel submitted jobs
 * **sacct** - Check logs of recent jobs
+
+When submitting jobs, include following two options in the job script:
+
+* **--partition=rcc-aws**
+* **--account=rcc-aws**
+
+#### Specify the types of virtual machine:
+
+To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option "--constraint=[VM Type]". You can use the command "**cluster**" to checkout the types of VM currently supported by Skyway.
+
+* t2.micro - 1 core, 1G Mem (for testing only)
+* c5.large - 1 core, 4G Mem (for serial jobs)
+* c5.4xlarge - 8 cores, 32G Mem (for medium size parallel jobs)
+* c5.18xlarge - 36 cores, 144G Mem (for large size parallel jobs)
+
+To know more information about these types, please visit [AWS EC2 Website](https://aws.amazon.com/ec2/instance-types/). Please note that we are using the C5 compute optimized for Skyway at this moment, and the cores for each type is half (physical cores) as the numbers listed as vCPU (with hyper-threaded cores) on the website.
+
+
+
+
