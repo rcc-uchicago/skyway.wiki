@@ -34,10 +34,14 @@ ssh skyway.rcc.uchicago.edu
 
 #### 1. /home/[CNetID]
 
-This is the temporary **home** directory for users on Skyway. Note, this is **NOT** the home file system on Midway, so you won't see any contents at the first time you login. Please do **NOT** store any large-size or important data here.
+This is the temporary **home** directory (no backup) for users on Skyway. Note, this is **NOT** the home file system on Midway, so you won't see any contents at the first time you login. Please do **NOT** store any large-size or important data here.
 
 #### 2. /project and /project2
 
 This is the RCC high-throughput capacity storage systems mounted on Skyway. They are the same file storages as on Midway with the same quotas and usages. This should be the only place for users to store important research data, and where users prepare the inputs for computing jobs and archive the results after the jobs are done.
 
 #### 3. /cloud/rcc-aws/[CNetID]
+
+This is the scratch folder (no backup) to users for runtime data. Before submitting jobs, users need to copy all codes, libraries and input data into this place, and submit jobs from here. Users should copy results data from this folder back to the project spaces to keep data safe.
+
+## Software Repo
