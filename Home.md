@@ -13,3 +13,7 @@ Briefly, **Skyway** is a SLURM cluster that's almost the same as the RCC on-prem
 * Have an active RCC user account
 * Experiences using the Midway cluster
 * Experiences using SLURM commands
+
+## Login to Skyway
+
+1. Login to the Midway cluster (either __midway.rcc.uchicago.edu__ or  __midway2.rcc.uchicago.edu__).
