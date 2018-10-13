@@ -44,7 +44,7 @@ This is the RCC high-throughput capacity storage systems mounted on Skyway. They
 
 This is the scratch folder (no backup) to users for runtime data. It is a cloud storage (from AWS) mounted on **Skyway**. Before submitting jobs, users need to copy all codes, libraries and input data into this place, and submit jobs from here. Users should copy results data from this folder back to the project spaces to keep data safe.
 
-## Software Repo
+## Software Modules
 
 **Skyway** use the same **module** toolset on the Midway cluster to manage software packages. Basic module user manual can be found at [here](https://rcc.uchicago.edu/docs/software/index.html). However, the software repo tree is not the same as Midway. You can use the command "**module avail**" to checkout the list. More software packages will be prepared on Skyway.
 
@@ -58,4 +58,11 @@ It is not recommended to compile or install software packages directly on **Skyw
 
 Note, the /project and /project2 folders are mount exported to the cloud, which means the cloud compute nodes cannot see the /project or /project2. Users need to copy the executables into the scratch space (/cloud/rcc-aws) for jobs.
 
-## Submit Jobs
+## Submit and Manage Jobs via SLURM
+
+Skyway uses **SLURM** to submit jobs the same as on the Midway cluster. Some commonly used commands are:
+
+* **sinfo** - Show compute nodes status
+* **sbatch** - Submit computing jobs
+* **scancel** - Cancel submitted jobs
+* **sacct** - Check logs of recent jobs
