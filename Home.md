@@ -80,6 +80,8 @@ To submit jobs to cloud, you must specify a type of virtual machine (VM) by the 
 * c5.large - 1 core, 4G Mem (for serial jobs)
 * c5.4xlarge - 8 cores, 32G Mem (for medium size parallel jobs)
 * c5.18xlarge - 36 cores, 144G Mem (for large size parallel jobs)
+* p3.2xlarge - 1x V100 GPU
+* p3.8xlarge - 4x V100 GPUs
 
 To know more information about these types, please visit [AWS EC2 Website](https://aws.amazon.com/ec2/instance-types/). Please note that we are using the C5 compute optimized for Skyway at this moment, and the cores for each type is half (physical cores) as the numbers listed as vCPU (with hyper-threaded cores) on the website.
 
