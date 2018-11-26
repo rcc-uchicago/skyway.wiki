@@ -105,5 +105,14 @@ lscpu --extended
 free -h
 ```
 
+### Interactive Jobs
 
+Example of a testing node
+```
+sinteractive --partition=rcc-aws --constraint=t2.micro --ntasks=1
+```
 
+Example of GPU jobs:
+```
+sinteractive --partition=rcc-aws --constraint=p3.2xlarge --ntasks=1 --gres=gpu:1
+```
