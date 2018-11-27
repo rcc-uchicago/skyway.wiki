@@ -1,6 +1,6 @@
 # Available Modules & Applications
 
-**Intel Compiler Runtime Environment**
+**Intel Compiler Runtime Environment (2018.up2)**
 ```
 module load parallelstudio
 ```
@@ -16,7 +16,7 @@ module load anaconda3
 source activate py36
 ```
 
-**R**
+**R/3.5.1**
 ```
 module load R
 ```
