@@ -1,5 +1,7 @@
 # User Guide for Skyway - RCC Cloud Solution
 
+**Quick Links**: ((Questions and answers)(a)) 
+
 ## What is Skyway?
 
 **Skyway** refers the name of (1) a software package that supports dispatching computing tasks to cloud from the SLURM scheduler, (2) and a computer cluster with multiple partitions from cloud virtual machines managed by SLURM.
