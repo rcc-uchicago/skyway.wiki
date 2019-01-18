@@ -165,3 +165,33 @@ export PYTHONPATN=${PKG_PYTHON}:${PYTHONPATH}
 ```
 
 ### Setting user local packages path for Conda
+
+The best way to manage your local packages for Python within Conda software (Anaconda or Miniconda) is using the virtual environment. You can create your own virtual environment under the cloud scratch space. Example:
+
+```
+conda create --prefix=/cloud/rcc-aws/${USER}/conda
+```
+
+You should see the result like:
+
+```
+Solving environment: done
+
+## Package Plan ##
+
+  environment location: /cloud/rcc-aws/yuxing/conda
+
+Proceed ([y]/n)? y
+
+Preparing transaction: done
+Verifying transaction: done
+Executing transaction: done
+#
+# To activate this environment, use:
+# > source activate /cloud/rcc-aws/yuxing/conda
+#
+# To deactivate an active environment, use:
+# > source deactivate
+#
+```
+
