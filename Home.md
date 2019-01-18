@@ -120,3 +120,32 @@ Example of GPU jobs:
 ```
 sinteractive --partition=rcc-aws --constraint=p3.2xlarge --ntasks=1 --gres=gpu:1
 ```
+
+
+## User Packages for Python and R
+
+The popular scripting languages, Python and R, manage their own packages/modules library. As usually the system location for these software and library are read-only, regular users usually install local packages by their own in the home folders (i.e., /home/[username]) by default. However, this is not recommended on Skyway, as it is expected that all user contents are stored at the cloud scratch space at /cloud/rcc-aws/[username]. Therefore, there are some extra steps to modify the default packages path for using Python and R.
+
+### Setting user local packages path for Python
+
+
+
+### Setting user local packages path for R
+
+You can run following commands before running R or put them into ~/.bashrc
+
+```
+export R_LIBS_USER=/cloud/rcc-aws/${USER}/pkgs-R
+if [ ! -d "${R_LIBS_USER}" ]; then mkdir ${R_LIBS_USER}; fi
+```
+
+After launching R, you can check if the default (first) path for packages is correct. Example
+
+```
+[yuxing@rcc-aws-t2-micro-001 ~]$ module load r
+[yuxing@rcc-aws-t2-micro-001 ~]$ R
+...
+> .libPaths()
+[1] "/cloud/rcc-aws/yuxing/R"         "/software/r-3.5/lib64/R/library"
+
+```
