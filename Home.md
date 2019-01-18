@@ -122,13 +122,9 @@ sinteractive --partition=rcc-aws --constraint=p3.2xlarge --ntasks=1 --gres=gpu:1
 ```
 
 
-## User Packages for Python and R
+## User Packages for R and Python
 
 The popular scripting languages, Python and R, manage their own packages/modules library. As usually the system location for these software and library are read-only, regular users usually install local packages by their own in the home folders (i.e., /home/[username]) by default. However, this is not recommended on Skyway, as it is expected that all user contents are stored at the cloud scratch space at /cloud/rcc-aws/[username]. Therefore, there are some extra steps to modify the default packages path for using Python and R.
-
-### Setting user local packages path for Python
-
-
 
 ### Setting user local packages path for R
 
@@ -149,3 +145,23 @@ After launching R, you can check if the default (first) path for packages is cor
 [1] "/cloud/rcc-aws/yuxing/pkgs-R"         "/software/r-3.5/lib64/R/library"
 
 ```
+
+### Setting user local packages path for IPython
+
+PIP tool is used to install/manage Python packages. To install packages in a different location, you need to specify the "prefix" option. Example:
+
+```
+pip install --install-option="--prefix=${PKGS_PYTHON}" package_name
+``` 
+
+${PKGS_PYTHON} should point to the path for the package installations, and you need to also add it into PYTHONPATH before running IPython in order to load modules successfully. Example:
+
+The following commands can be added to ~/.bashrc
+
+```
+export PKG_PYTHON=/cloud/rcc-aws/${USER}/pkgs-python
+if [ ! -d "${PKG_PYTHON}" ]; then mkdir ${PKG_PYTHON}; fi
+export PYTHONPATN=${PKG_PYTHON}:${PYTHONPATH}
+```
+
+### Setting user local packages path for Conda
