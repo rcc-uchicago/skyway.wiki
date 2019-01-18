@@ -146,6 +146,6 @@ After launching R, you can check if the default (first) path for packages is cor
 [yuxing@rcc-aws-t2-micro-001 ~]$ R
 ...
 > .libPaths()
-[1] "/cloud/rcc-aws/yuxing/R"         "/software/r-3.5/lib64/R/library"
+[1] "/cloud/rcc-aws/yuxing/pkgs-R"         "/software/r-3.5/lib64/R/library"
 
 ```
