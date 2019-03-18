@@ -22,10 +22,6 @@ Briefly, **Skyway** is a SLURM cluster that's almost the same as the RCC on-prem
 
 First, Login to the Midway cluster.
 ```
-ssh [CNetID]@midway.rcc.uchicago.edu
-```
-or
-```
 ssh [CNetID]@midway2.rcc.uchicago.edu
 ```
 
@@ -38,29 +34,36 @@ ssh skyway.rcc.uchicago.edu
 
 #### 1. /home/[CNetID]
 
-This is the temporary **home** directory (no backup) for users on Skyway. Note, this is **NOT** the home file system on Midway, so you won't see any contents at the first time you login. Please do **NOT** store any large-size or important data here.
+This is the temporary **home** directory (no backup) for users on Skyway. Note, this is **NOT** the home file system on Midway, so you won't see any contents from your home directory on midway. Please do **NOT** store any sizable or important data here.
 
 #### 2. /project and /project2
 
-This is the RCC high-throughput capacity storage systems mounted on Skyway. They are the same file storages as on Midway with the same quotas and usages. This should be the only place for users to store important research data, and where users prepare the inputs for computing jobs and archive the results after the jobs are done.
+This is the RCC high-performance capacity storage file systems from Midway, mounted on Skyway, with the same quotas and usages as on Midway. Just as with running jobs on Midway, /project and /project2 should be treated as the location for users to store the data they intend to keep. This also acts as a way to make data accessible between Skyway and midway as the /project and /project2 filesystems are mounted on both systems.  
 
 #### 3. /cloud/rcc-aws/[CNetID]
 
-This is the scratch folder (no backup) to users for runtime data. It is a cloud storage (from AWS) mounted on **Skyway**. Before submitting jobs, users need to copy all codes, libraries and input data into this place, and submit jobs from here. Users should copy results data from this folder back to the project spaces to keep data safe.
+This is the cloud scratch folder (no backup), which is intended for read/write of cloud compute jobs. The remote cloud S3 AWS bucket storage is mounted to **Skyway** at this path. Before submitting jobs to the cloud compute resources, users must first stage the data, scripts and executables their cloud job will use to the /cloud/rcc/aws/[CNetID] folder. After running their cloud compute job, users should then copy the data they wish to keep from the /cloud/rcc/aws/[CNetID] folder back to their project folder.
 
 ## Software Modules
 
-**Skyway** use the same **module** toolset on the Midway cluster to manage software packages. Basic module user manual can be found at [here](https://rcc.uchicago.edu/docs/software/index.html). However, the software repo tree is not the same as Midway. You can use the command "**module avail**" to checkout the list. More software packages will be prepared on Skyway.
+**Skyway** uses the same **module** version as is used on the Midway cluster to manage software packages, but the software modules are not the same. To check the available software modules on Skyway, issue the command "**module avail**". For more information on using the module commands, see the [module user manual](https://rcc.uchicago.edu/docs/software/index.html).  If there is a particular software package missing that your workflow requires, please write to help@rcc.uchicago.edu to request it be added to Skyway.
 
-* Anaconda2 -- for Python2 programs
-* Anaconda3 -- for Python3 programs
-* Parallel Studio -- for IntelMPI/Intel compiled programs
+Current list of software modules installed on Skyway includes the following: 
+
+* anaconda2 -- Python2 Anaconda distribution
+* anaconda3 -- Python3 Anaconda distribution
+* parallelstudio -- Intel compilers and mkl library
+* R              -- statistical analsysis 
+* cuda           -- compiler tools
+* gromacs        -- molecular dynamics software
+* plumed         -- metadynamics package 
+
 
 #### How to prepare executable binaries?
 
-It is not recommended to compile or install software packages directly on **Skyway**. Users should compile and install their own codes on the **Midway2** cluster. Midway2 and Skyway have the same system architect so any codes compiled on Midway2 can be run on Skyway.
+It is not recommended to compile or install software packages directly on **Skyway**. Users should compile and install their own codes on the **Midway2** cluster. Midway2 and Skyway have the same system architecture so any codes compiled on Midway2 will also likely run on Skyway without any recompilation.
 
-Note, the /project and /project2 folders are mount exported to the cloud, which means the cloud compute nodes cannot see the /project or /project2. Users need to copy the executables into the scratch space (/cloud/rcc-aws) for jobs.
+Note that the /project and /project2 folders are only visible from skyway (skyway login). They are not visible from the cloud compute nodes, which is why users must copy the executables and other data required of their job, into the scratch space (/cloud/rcc-aws) in order for it to be accessible from the cloud compute nodes.
 
 ## Submit and Manage Jobs via SLURM
 
