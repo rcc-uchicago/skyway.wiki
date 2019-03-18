@@ -15,8 +15,8 @@ Briefly, **Skyway** is a SLURM cluster that's almost the same as the RCC on-prem
 ## Requirements of using Skyway
 
 * Have an active RCC user account
-* Experiences using the Midway cluster
-* Experiences using SLURM commands
+* Experience using the Midway cluster
+* Experience using the SLURM resource scheduler 
 
 ## Login to Skyway
 
