@@ -84,7 +84,7 @@ When submitting jobs, include following two options in the job script:
 To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option `--constraint=[VM Type]`. The VM types currently supported through Skyway can be found in the following table. 
 
 | VM Type   |  Description  | AWS EC2 Instance Type | 
-| ----------- |:------------:| -----------|
+|:-----------:|:------------:| -----------|
 |t1 |1 core, 1G Mem (for testing and building software) |  t2.micro |  
 |c1 | 1 core, 4G Mem (for serial jobs) | c5.large  |
 |c8 | 8 cores, 32G Mem (for medium sized multicore jobs) | c5.4xlarge |
