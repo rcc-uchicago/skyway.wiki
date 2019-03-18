@@ -6,11 +6,11 @@
 
 ## What is Skyway?
 
-**Skyway** refers the name of (1) a software package that supports dispatching computing tasks to cloud from the SLURM scheduler, (2) and a computer cluster with multiple partitions from cloud virtual machines managed by SLURM.
+**Skyway** refers the name of (1) a software package that supports dispatching computing tasks to cloud resources from the SLURM scheduler, (2) and a computer cluster with multiple partitions from cloud virtual machines managed by SLURM.
 
-Skyway is an integrated solution for RCC users for bursting computing tasks from the on-premise cluster (i.e., Midway) into remote virtual computational resources from different vendors (i.e., Amazon AWS, Microsoft Azure, Google GCP, et al). The Skyway platform is aimed to assist migrating computing tasks onto cloud **seamlessly**, so that users need zero overhead to learn cloud techniques before using cloud.
+Skyway is an integrated solution for RCC users for bursting computing tasks from the on-premise cluster (i.e., Midway) to remote virtual computational resources (i.e., Amazon AWS, Microsoft Azure, Google GCP, et al). The Skyway platform enables  computing tasks in the cloud from Midway in a **seamless** manner, so that users do not need to setup or manage cloud resources themselves in order to take advantage of them.
 
-Briefly, **Skyway** is a SLURM cluster that's almost the same as the RCC on-premise cluster, Midway, with very similar configurations on job schedulers, software modules and file storage systems.
+**Skyway** has a SLURM cluster setup that's almost the same as the RCC on-premise cluster, Midway, with very similar job scheduler configurations, software modules, and file storage systems.
 
 ## Requirements of using Skyway
 
@@ -81,7 +81,7 @@ When submitting jobs, include following two options in the job script:
 
 ### Specify the cloud compute resource:
 
-To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option "--constraint=[VM Type]". The VM types currently supported through Skyway can be found in the following table. 
+To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option `--constraint=[VM Type]`. The VM types currently supported through Skyway can be found in the following table. 
 
 | VM Type   |  Description  | AWS EC2 Instance Type | 
 | ----------- |:------------:| -----------|
