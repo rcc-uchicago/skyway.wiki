@@ -79,11 +79,11 @@ When submitting jobs, include following two options in the job script:
 * **--partition=rcc-aws**
 * **--account=rcc-aws**
 
-### Specify the types of virtual machine:
+### Specify the cloud compute resource:
 
-To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option "--constraint=[VM Type]". You can use the command "**cluster**" to checkout the types of VM currently supported by Skyway.
+To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option "--constraint=[VM Type]". The VM types currently supported through Skyway can be found in the following table. 
 
-| partition name   |  Description  | AWS EC2 Instance Type | 
+| constraint name   |  Description  | AWS EC2 Instance Type | 
 | ----------- |:------------:| -----------|
 |t1 |1 core, 1G Mem (for testing and building software) |  t2.micro |  
 |c1 | 1 core, 4G Mem (for serial jobs) | c5.large  |
@@ -94,7 +94,7 @@ To submit jobs to cloud, you must specify a type of virtual machine (VM) by the 
 
 To know more information about these types, please visit [AWS EC2 Website](https://aws.amazon.com/ec2/instance-types/). Please note that we are using the C5 compute optimized for Skyway at this moment, and the cores for each type is half (physical cores) as the numbers listed as vCPU (with hyper-threaded cores) on the website.
 
-### A sample job script: sample.pbs
+### A sample job script: sample.sbatch
 
 ```
 #!/bin/sh
@@ -104,7 +104,7 @@ To know more information about these types, please visit [AWS EC2 Website](https
 #SBATCH --account=rcc-aws
 #SBATCH --exclusive
 #SBATCH --ntasks=1
-#SBATCH --constraint=t2.micro
+#SBATCH --constraint=t2 # Specifies you would like to use a t2 instance
 
 cd $SLURM_SUBMIT_DIR
 
@@ -118,12 +118,12 @@ free -h
 
 Example of a testing node
 ```
-sinteractive --partition=rcc-aws --constraint=t2.micro --ntasks=1
+sinteractive --partition=rcc-aws --constraint=t2 --ntasks=1
 ```
 
 Example of GPU jobs:
 ```
-sinteractive --partition=rcc-aws --constraint=p3.2xlarge --ntasks=1 --gres=gpu:1
+sinteractive --partition=rcc-aws --constraint=g1 --ntasks=1 --gres=gpu:1
 ```
 
 
@@ -143,7 +143,7 @@ if [ ! -d "${R_LIBS_USER}" ]; then mkdir ${R_LIBS_USER}; fi
 After launching R, you can check if the default (first) path for packages is correct. Example
 
 ```
-[yuxing@rcc-aws-t2-micro-001 ~]$ module load r
+[yuxing@rcc-aws-t2-micro-001 ~]$ module load R
 [yuxing@rcc-aws-t2-micro-001 ~]$ R
 ...
 > .libPaths()
