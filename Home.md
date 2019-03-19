@@ -83,7 +83,7 @@ When submitting jobs, include following two options in the job script:
 
 ### Specify the cloud compute resource:
 
-To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option `--constraint=[VM Type]`. The VM types currently supported through Skyway can be found in the following table. 
+To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option `--constraint=[VM Type]`. The VM types currently supported through Skyway can be found in the table below. You can also get an up-to-date listing of the machine types by running command `sinfo-node-types` on a skyway login node. 
 
 | VM Type   |  Description  | AWS EC2 Instance Type | 
 |:-----------:|:------------:| -----------|
