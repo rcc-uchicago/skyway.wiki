@@ -40,6 +40,8 @@ This is the temporary **home** directory (no backup) for users on Skyway. Note, 
 
 This is the RCC high-performance capacity storage file systems from Midway, mounted on Skyway, with the same quotas and usages as on Midway. Just as with running jobs on Midway, /project and /project2 should be treated as the location for users to store the data they intend to keep. This also acts as a way to make data accessible between Skyway and midway as the /project and /project2 filesystems are mounted on both systems.  
 
+**Note:** Run `cd /project/<labshare>` or `/project2/<labshare>`, where `<labshare>` is the name of the lab account.  This will work even if the lab share directory does not appear in a file listing, e.g., `ls /project`. 
+
 #### 3. /cloud/rcc-aws/[CNetID]
 
 This is the cloud scratch folder (no backup), which is intended for read/write of cloud compute jobs. The remote cloud S3 AWS bucket storage is mounted to **Skyway** at this path. Before submitting jobs to the cloud compute resources, users must first stage the data, scripts and executables their cloud job will use to the /cloud/rcc/aws/[CNetID] folder. After running their cloud compute job, users should then copy the data they wish to keep from the /cloud/rcc/aws/[CNetID] folder back to their project folder.
