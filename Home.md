@@ -42,9 +42,11 @@ This is the RCC high-performance capacity storage file systems from Midway, moun
 
 Run `cd /project/<labshare>` or `/project2/<labshare>`, where `<labshare>` is the name of the lab account, to access the files by your lab or group. This will work even if the lab share directory does not appear in a file listing, e.g., `ls /project`. 
 
-#### 3. /cloud/rcc-aws/[CNetID]
+#### 3. /cloud/[cloud]/[CNetID]
 
-This is the cloud scratch folder (no backup), which is intended for read/write of cloud compute jobs. The remote cloud S3 AWS bucket storage is mounted to **Skyway** at this path. Before submitting jobs to the cloud compute resources, users must first stage the data, scripts and executables their cloud job will use to the /cloud/rcc/aws/[CNetID] folder. After running their cloud compute job, users should then copy the data they wish to keep from the /cloud/rcc/aws/[CNetID] folder back to their project folder.
+**Options of [cloud]:** `aws` or `gcp`
+
+This is the cloud scratch folder (no backup), which is intended for read/write of cloud compute jobs. For example, with Amazon cloud resources (AWS) The remote cloud S3 AWS bucket storage is mounted to **Skyway** at this path. Before submitting jobs to the cloud compute resources, users must first stage the data, scripts and executables their cloud job will use to the /cloud/aws/[CNetID] folder. After running their cloud compute job, users should then copy the data they wish to keep from the /cloud/aws/[CNetID] folder back to their project folder. Similarly, if users are using Google Cloud Platform (GCP), the scratch folder /cloud/gcp/[CNetID] should be used.
 
 ## Software Modules
 
