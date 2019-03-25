@@ -36,6 +36,8 @@ ssh skyway.rcc.uchicago.edu
 
 This is the temporary **home** directory (no backup) for users on Skyway. Note, this is **NOT** the home file system on Midway, so you won't see any contents from your home directory on midway. Please do **NOT** store any sizable or important data here.
 
+**TO DO:** Add note here about changing `$HOME` environment variable to `/cloud/aws/[CNetID]`.
+
 #### 2. /project and /project2
 
 This is the RCC high-performance capacity storage file systems from Midway, mounted on Skyway, with the same quotas and usages as on Midway. Just as with running jobs on Midway, /project and /project2 should be treated as the location for users to store the data they intend to keep. This also acts as a way to make data accessible between Skyway and midway as the /project and /project2 filesystems are mounted on both systems.  
