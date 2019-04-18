@@ -95,7 +95,7 @@ To submit jobs to cloud, you must specify a type of virtual machine (VM) by the 
 |c1 | 1 core, 4G Mem (for serial jobs) | c5.large  |
 |c8 | 8 cores, 32G Mem (for medium sized multicore jobs) | c5.4xlarge |
 |c36 | 36 cores, 144G Mem (for large memory jobs) | c5.18xlarge  | 
-|m24| 24 cores, 384G Mem | m5.12xlarge|
+|m24| 24 cores, 384G Mem | r5.12xlarge|
 |g1 | 1x V100 GPU | p3.2xlarge  |
 |g4 | 4x V100 GPUs | p3.8xlarge  |
 |g8 | 8x V100 GPUs | p3.16xlarge |
@@ -207,4 +207,3 @@ Executing transaction: done
 # > source deactivate
 #
 ```
-
