@@ -36,7 +36,7 @@ ssh skyway.rcc.uchicago.edu
 
 This is the temporary **home** directory (no backup) for users on Skyway. Note, this is **NOT** the home file system on Midway, so you won't see any contents from your home directory on midway. Please do **NOT** store any sizable or important data here.
 
-**TO DO:** Add note here about changing `$HOME` environment variable to `/cloud/aws/[CNetID]`.
+**TO DO:** Add note here about changing `$HOME` environment variable to `/cloud/rcc-aws/[CNetID]`.
 
 #### 2. /project and /project2
 
@@ -44,11 +44,11 @@ This is the RCC high-performance capacity storage file systems from Midway, moun
 
 Run `cd /project/<labshare>` or `/project2/<labshare>`, where `<labshare>` is the name of the lab account, to access the files by your lab or group. This will work even if the lab share directory does not appear in a file listing, e.g., `ls /project`. 
 
-#### 3. /cloud/[cloud]/[CNetID]
+#### 3. /cloud/[account]/[CNetID]
 
-**Options of [cloud]:** `aws` or `gcp`
+**Options of [account]:** `rcc-aws` or other cloud accounts
 
-This is the cloud scratch folder (no backup), which is intended for read/write of cloud compute jobs. For example, with Amazon cloud resources (AWS) The remote cloud S3 AWS bucket storage is mounted to **Skyway** at this path. Before submitting jobs to the cloud compute resources, users must first stage the data, scripts and executables their cloud job will use to the /cloud/aws/[CNetID] folder. After running their cloud compute job, users should then copy the data they wish to keep from the /cloud/aws/[CNetID] folder back to their project folder. Similarly, if users are using Google Cloud Platform (GCP), the scratch folder /cloud/gcp/[CNetID] should be used.
+This is the cloud scratch folder (no backup), which is intended for read/write of cloud compute jobs. For example, with Amazon cloud resources (AWS) The remote cloud S3 AWS bucket storage is mounted to **Skyway** at this path. Before submitting jobs to the cloud compute resources, users must first stage the data, scripts and executables their cloud job will use to the /cloud/rcc-aws/[CNetID] folder. After running their cloud compute job, users should then copy the data they wish to keep from the /cloud/rcc-aws/[CNetID] folder back to their project folder. Similarly, if users are using Google Cloud Platform (GCP), the scratch folder /cloud/rcc-gcp/[CNetID] should be used.
 
 ## Software Modules
 
@@ -69,7 +69,7 @@ Current list of software modules installed on Skyway includes the following:
 
 It is not recommended to compile or install software packages directly on **Skyway**. Users should compile and install their own codes on the **Midway2** cluster. Midway2 and Skyway have the same system architecture so any codes compiled on Midway2 will also likely run on Skyway without any recompilation.
 
-Note that the /project and /project2 folders are only visible from skyway (skyway login). They are not visible from the cloud compute nodes, which is why users must copy the executables and other data required of their job, into the scratch space (/cloud/aws) in order for it to be accessible from the cloud compute nodes.
+Note that the /project and /project2 folders are only visible from skyway (skyway login). They are not visible from the cloud compute nodes, which is why users must copy the executables and other data required of their job, into the scratch space (/cloud/rcc-aws) in order for it to be accessible from the cloud compute nodes.
 
 ## Submit and Manage Jobs via SLURM
 
@@ -137,14 +137,14 @@ sinteractive --partition=rcc-aws --constraint=g1 --ntasks=1 --gres=gpu:1
 
 ## User Packages for R and Python
 
-The popular scripting languages, Python and R, manage their own packages/modules library. As usually the system location for these software and library are read-only, regular users usually install local packages by their own in the home folders (i.e., /home/[username]) by default. However, this is not recommended on Skyway, as it is expected that all user contents are stored at the cloud scratch space at /cloud/aws/[username]. Therefore, there are some extra steps to modify the default packages path for using Python and R.
+The popular scripting languages, Python and R, manage their own packages/modules library. As usually the system location for these software and library are read-only, regular users usually install local packages by their own in the home folders (i.e., /home/[username]) by default. However, this is not recommended on Skyway, as it is expected that all user contents are stored at the cloud scratch space at /cloud/rcc-aws/[username]. Therefore, there are some extra steps to modify the default packages path for using Python and R.
 
 ### Setting user local packages path for R
 
 You can run following commands before running R or put them into ~/.bashrc
 
 ```
-export R_LIBS_USER=/cloud/aws/${USER}/pkgs-R
+export R_LIBS_USER=/cloud/rcc-aws/${USER}/pkgs-R
 if [ ! -d "${R_LIBS_USER}" ]; then mkdir ${R_LIBS_USER}; fi
 ```
 
@@ -155,7 +155,7 @@ After launching R, you can check if the default (first) path for packages is cor
 [yuxing@rcc-aws-t2-micro-001 ~]$ R
 ...
 > .libPaths()
-[1] "/cloud/aws/yuxing/pkgs-R"         "/software/r-3.5/lib64/R/library"
+[1] "/cloud/rcc-aws/yuxing/pkgs-R"         "/software/r-3.5/lib64/R/library"
 
 ```
 
@@ -172,7 +172,7 @@ ${PKGS_PYTHON} should point to the path for the package installations, and you n
 The following commands can be added to ~/.bashrc
 
 ```
-export PKG_PYTHON=/cloud/aws/${USER}/pkgs-python
+export PKG_PYTHON=/cloud/rcc-aws/${USER}/pkgs-python
 if [ ! -d "${PKG_PYTHON}" ]; then mkdir ${PKG_PYTHON}; fi
 export PYTHONPATN=${PKG_PYTHON}:${PYTHONPATH}
 ```
@@ -182,7 +182,7 @@ export PYTHONPATN=${PKG_PYTHON}:${PYTHONPATH}
 The best way to manage your local packages for Python within Conda software (Anaconda or Miniconda) is using the virtual environment. You can create your own virtual environment under the cloud scratch space. Example:
 
 ```
-conda create --prefix=/cloud/aws/${USER}/conda
+conda create --prefix=/cloud/rcc-aws/${USER}/conda
 ```
 
 You should see the result like:
@@ -192,7 +192,7 @@ Solving environment: done
 
 ## Package Plan ##
 
-  environment location: /cloud/aws/yuxing/conda
+  environment location: /cloud/rcc-aws/yuxing/conda
 
 Proceed ([y]/n)? y
 
@@ -201,7 +201,7 @@ Verifying transaction: done
 Executing transaction: done
 #
 # To activate this environment, use:
-# > source activate /cloud/aws/yuxing/conda
+# > source activate /cloud/rcc-aws/yuxing/conda
 #
 # To deactivate an active environment, use:
 # > source deactivate
