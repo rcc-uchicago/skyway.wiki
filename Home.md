@@ -58,14 +58,8 @@ This is the cloud scratch folder (no backup), which is intended for read/write o
 
 Current list of software modules installed on Skyway includes the following: 
 
-* anaconda2 -- Python2 Anaconda distribution
 * anaconda3 -- Python3 Anaconda distribution
-* parallelstudio -- Intel compilers and mkl library
-* R              -- statistical analsysis 
-* cuda           -- compiler tools
-* gromacs        -- molecular dynamics software
-* plumed         -- metadynamics package 
-
+* cmake 
 
 #### How to prepare executable binaries?
 
