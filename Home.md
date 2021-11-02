@@ -85,16 +85,15 @@ When submitting jobs, include following two options in the job script:
 
 To submit jobs to cloud, you must specify a type of virtual machine (VM) by the option `--constraint=[VM Type]`. The VM types currently supported through Skyway can be found in the table below. You can also get an up-to-date listing of the machine types by running command `sinfo-node-types` on a skyway login node. 
 
-| VM Type   |  Description  | AWS EC2 Instance Type | 
+| VM Type   |  Description  | Instance Type | 
 |:-----------:|:------------:| -----------|
-|t1 |1 core, 1G Mem (for testing and building software) |  t2.micro |  
-|c1 | 1 core, 4G Mem (for serial jobs) | c5.large  |
-|c8 | 8 cores, 32G Mem (for medium sized multicore jobs) | c5.4xlarge |
-|c36 | 36 cores, 144G Mem (for large memory jobs) | c5.18xlarge  | 
-|m24| 24 cores, 384G Mem | r5.12xlarge|
-|g1 | 1x V100 GPU | p3.2xlarge  |
-|g4 | 4x V100 GPUs | p3.8xlarge  |
-|g8 | 8x V100 GPUs | p3.16xlarge |
+|rcc-aws c1 | 1 core, 4G Mem (for serial jobs) | AWS c5.large  |
+|rcc-aws c36 | 36 cores, 144G Mem (for large memory jobs) | AWS c5.18xlarge  | 
+|rcc-aws g1 | 2x V100 GPU | AWS p3.2xlarge  |
+|msca-gcp c1 | 1 core, 1.35G Mem (for serial jobs) | GCP  |
+|msca-gcp c30p | 30 cores, "TO DO: unclear "| GCP |
+|msca-gcp v1 | 6x V100 GPUs | GCP |
+|msca-gcp a1 | 6x V100 GPUs | GCP |
 
 To see more information about these types, please visit [AWS EC2 Website](https://aws.amazon.com/ec2/instance-types/). Please note that we are using the C5 compute optimized for Skyway at this moment, and the cores for each type is half (physical cores) as the numbers listed as vCPU (with hyper-threaded cores) on the website.
 
