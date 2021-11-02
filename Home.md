@@ -131,7 +131,7 @@ sinteractive --partition=rcc-aws --constraint=t2 --ntasks=1
 
 Example of GPU jobs:
 ```
-sinteractive --partition=rcc-aws --constraint=g1 --ntasks=1 --gres=gpu:1
+sinteractive --partition=rcc-aws --constraint=g1 --ntasks=1 --gres=gpu:1 --time=00:30:00
 ```
 
 
