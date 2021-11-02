@@ -95,7 +95,9 @@ To submit jobs to cloud, you must specify a type of virtual machine (VM) by the 
 |msca-gcp v1 | 6x V100 GPUs | GCP |
 |msca-gcp a1 | 6x V100 GPUs | GCP |
 
-To see more information about these types, please visit [AWS EC2 Website](https://aws.amazon.com/ec2/instance-types/). Please note that we are using the C5 compute optimized for Skyway at this moment, and the cores for each type is half (physical cores) as the numbers listed as vCPU (with hyper-threaded cores) on the website.
+"TO DO": c1 does not exist on AWS EC2 website. How can one find out what machine these are.
+
+To see more information about these types, please visit [AWS EC2 Website](https://aws.amazon.com/ec2/instance-types/) and [GCP machine types](https://cloud.google.com/compute/docs/machine-types). Please note that we are using the C5 compute optimized for Skyway at this moment, and the cores for each type is half (physical cores) as the numbers listed as vCPU (with hyper-threaded cores) on the website.
 
 ### A sample job script: sample.sbatch
 
