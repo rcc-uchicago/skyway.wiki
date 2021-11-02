@@ -126,12 +126,12 @@ free -h
 
 Example of a testing node
 ```
-sinteractive --partition=rcc-aws --constraint=t2 --ntasks=1
+sinteractive --partition=rcc-aws --constraint=t2 --ntasks=1 --time=00:15:00
 ```
 
 Example of GPU jobs:
 ```
-sinteractive --partition=rcc-aws --constraint=g1 --ntasks=1 --gres=gpu:1 --time=00:30:00
+sinteractive --partition=rcc-aws --constraint=g1 --ntasks=1 --gres=gpu:1 --time=00:15:00
 ```
 
 
