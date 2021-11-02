@@ -42,6 +42,8 @@ This is the temporary **home** directory (no backup) for users on Skyway. Note, 
 
 This is the RCC high-performance capacity storage file systems from Midway, mounted on Skyway, with the same quotas and usages as on Midway. Just as with running jobs on Midway, /project and /project2 should be treated as the location for users to store the data they intend to keep. This also acts as a way to make data accessible between Skyway and midway as the /project and /project2 filesystems are mounted on both systems.  
 
+**TO DO:** /project does not exist as of 11-02-2021, and /project2/ does not appear to be a the same /project2/ mounted on Midway2.
+
 Run `cd /project/<labshare>` or `/project2/<labshare>`, where `<labshare>` is the name of the lab account, to access the files by your lab or group. This will work even if the lab share directory does not appear in a file listing, e.g., `ls /project`. 
 
 #### 3. /cloud/[account]/[CNetID]
