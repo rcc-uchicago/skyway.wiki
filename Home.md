@@ -141,6 +141,8 @@ The popular scripting languages, Python and R, manage their own packages/modules
 
 ### Setting user local packages path for R
 
+**TO DO**: as of 11-02-2021, R module is removed, but why? 
+
 You can run following commands before running R or put them into ~/.bashrc
 
 ```
